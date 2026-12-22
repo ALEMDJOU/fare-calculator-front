@@ -156,13 +156,13 @@ export const loadNextPage = async (nextUrl) => {
 };
 
 /**
- * Convertit Point API → format MapboxFeature (pour compatibilité composants)
+ * Convertit Point API → format GeoJSON Feature (pour compatibilité composants)
  * Helper pour affichage uniforme
  * 
  * @param {Point} point - Point depuis API
- * @returns {Object} Pseudo-MapboxFeature
+ * @returns {Object} Pseudo-Feature GeoJSON
  */
-export const pointToMapboxFeature = (point) => {
+export const pointToGeoJsonFeature = (point) => {
   return {
     type: 'Feature',
     geometry: {
@@ -189,5 +189,5 @@ export default {
   searchPoints,
   getPointsInBbox,
   loadNextPage,
-  pointToMapboxFeature,
+  pointToGeoJsonFeature,
 };

@@ -78,8 +78,8 @@ self.addEventListener('fetch', (event) => {
     return; // Laisser passer sans interception
   }
 
-  // Stratégie pour les API externes (Mapbox seulement)
-  if (url.hostname.includes('mapbox.com')) {
+  // Stratégie pour le fond de carte MAAS-Yowyob (tuiles relayées par le backend)
+  if (url.pathname.includes('/api/maas/tiles/')) {
     event.respondWith(networkFirstWithCache(request, API_CACHE));
     return;
   }

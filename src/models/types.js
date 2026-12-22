@@ -54,18 +54,18 @@
  * @property {number} id - ID unique trajet
  * @property {Point} point_depart - Point départ (nested)
  * @property {Point} point_arrivee - Point arrivée (nested)
- * @property {number} distance - Distance routière en mètres (Mapbox)
+ * @property {number} distance - Distance routière en mètres (MAAS)
  * @property {number} prix - Prix payé en CFA
  * @property {string|null} heure - Tranche horaire ("matin", "apres-midi", "soir", "nuit", null=auto)
  * @property {number|null} meteo - Code météo (0=soleil, 1=pluie légère, 2=pluie forte, 3=orage, null=auto)
  * @property {number|null} type_zone - Type zone (0=urbaine, 1=mixte, 2=rurale, null=auto)
  * @property {number|null} congestion_user - Embouteillages ressentis (1-10, null=non renseigné)
- * @property {number|null} congestion_moyen - Congestion moyenne Mapbox (0-100, null si unknown)
+ * @property {number|null} congestion_moyen - Congestion moyenne MAAS (0-100, null si unknown)
  * @property {number|null} sinuosite_indice - Indice sinuosité route (≥1.0, null si calcul échoué)
  * @property {string|null} route_classe_dominante - Classe route principale ("primary", "secondary", etc.)
  * @property {number|null} nb_virages - Nombre virages comptabilisés
  * @property {number|null} force_virages - Force virages en °/km
- * @property {number|null} duree_estimee - Durée trajet en secondes (Mapbox avec trafic)
+ * @property {number|null} duree_estimee - Durée trajet en secondes (MAAS /routing/route)
  * @property {string} date_ajout - Date création ISO 8601
  * @property {string} updated_at - Date modification ISO 8601
  */
@@ -77,7 +77,7 @@
  * @property {number} prix - Prix payé en CFA (>0)
  * @property {string|null} [heure] - Tranche horaire (null=auto-détecté)
  * @property {number|null} [meteo] - Code météo (null=auto-détecté via OpenMeteo)
- * @property {number|null} [type_zone] - Type zone (null=auto-détecté via Mapbox classes)
+ * @property {number|null} [type_zone] - Type zone (null=auto-détecté via classes de route (non fournies par MAAS))
  * @property {number|null} [congestion_user] - Embouteillages ressentis (1-10, optionnel)
  */
 
@@ -96,7 +96,7 @@
  * @property {string|null} meteo_label - Label météo (ex: "Soleil", "Pluie forte")
  * @property {number|null} type_zone - Type zone
  * @property {string|null} type_zone_label - Label type zone (ex: "Urbaine", "Mixte")
- * @property {number|null} congestion_mapbox - Congestion Mapbox (0-100)
+ * @property {number|null} congestion_mapbox - Congestion (nom de champ conservé ; MAAS ne fournit pas de congestion, valeur de repli) (0-100)
  * @property {string|null} route_classe - Classe route dominante
  */
 
@@ -110,7 +110,7 @@
 
 /**
  * @typedef {Object} AjustementsAppliques
- * @property {number|null} congestion_actuelle - Congestion Mapbox actuelle (0-100)
+ * @property {number|null} congestion_actuelle - Congestion MAAS actuelle (0-100)
  * @property {number|null} ajustement_congestion_pourcent - % ajustement prix lié congestion
  * @property {number|null} distance_extra_metres - Distance extra pour trajet similaire (m)
  * @property {number|null} ajustement_distance_cfa - Ajustement prix lié distance (CFA)
@@ -138,7 +138,7 @@
  * @typedef {Object} FeaturesUtilisees
  * @property {number} distance_metres - Distance en mètres utilisée pour la prédiction
  * @property {number} duree_secondes - Durée en secondes utilisée pour la prédiction
- * @property {number|null} congestion - Congestion Mapbox (0-100) ou null si inconnue
+ * @property {number|null} congestion - Congestion MAAS (0-100) ou null si inconnue
  * @property {number} sinuosite - Indice de sinuosité utilisé
  * @property {number} nb_virages - Nombre de virages estimé
  * @property {string} heure - Tranche horaire utilisée
@@ -290,11 +290,11 @@
  */
 
 // ===========================================
-// MAPBOX - Types spécifiques
+// MAAS-YOWYOB - Types spécifiques
 // ===========================================
 
 /**
- * @typedef {Object} MapboxFeature
+ * @typedef {Object} MaasFeature
  * @property {string} type - "Feature"
  * @property {Object} geometry - GeoJSON geometry
  * @property {Object} properties - Propriétés feature
@@ -307,9 +307,9 @@
  */
 
 /**
- * @typedef {Object} MapboxSuggestion
+ * @typedef {Object} MaasSuggestion
  * @property {string} name - Nom suggestion
- * @property {string} mapbox_id - ID Mapbox
+ * @property {string} id - Référence MAAS (ref osm:/yowyob:) ou coordonnées
  * @property {string} feature_type - Type (poi, place, address)
  * @property {string} place_formatted - Adresse formatée
  * @property {Object} context - Contexte (quartier, ville, etc.)

@@ -2,7 +2,7 @@
 /**
  * @fileoverview Service Nominatim - Recherche POI OpenStreetMap
  * 
- * Alternative à Mapbox pour recherche détaillée locale :
+ * Complément à MAAS-Yowyob pour recherche détaillée locale :
  * - Plus de POIs (écoles, marchés, carrefours)
  * - Données OSM Cameroun
  * - Gratuit et sans limites

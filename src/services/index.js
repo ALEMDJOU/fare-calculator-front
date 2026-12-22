@@ -19,7 +19,7 @@ export * from './tarifService';
 
 // Services externes
 export * from './geolocationService';
-export * from './mapboxService';
+export * from './maasService';
 export * from './weatherService';
 
 // Service localStorage (historique anonyme)
@@ -31,7 +31,7 @@ import trajetService from './trajetService';
 import pointService from './pointService';
 import authService from './authService';
 import geolocationService from './geolocationService';
-import mapboxService from './mapboxService';
+import maasService from './maasService';
 import weatherService from './weatherService';
 import tarifService from './tarifService';
 
@@ -41,7 +41,7 @@ export default {
   point: pointService,
   auth: authService,
   geolocation: geolocationService,
-  mapbox: mapboxService,
+  maas: maasService,
   weather: weatherService,
   tarif: tarifService,
 };

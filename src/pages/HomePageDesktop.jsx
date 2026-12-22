@@ -28,7 +28,7 @@ import showToast from '../utils/customToast';
 
 // Services
 import { estimatePrice } from '../services/estimateService';
-import { getDirections } from '../services/mapboxService';
+import { getDirections } from '../services/maasService';
 import geolocationService from '../services/geolocationService';
 import { reverseSearch } from '../services/nominatimService';
 import { getAds } from '../services/adService';
@@ -191,7 +191,7 @@ export default function HomePageDesktop() {
         const fetchRoute = async () => {
             const result = await getDirections(
                 [[departPlace.longitude, departPlace.latitude], [arriveePlace.longitude, arriveePlace.latitude]],
-                { profile: 'mapbox/driving-traffic' }
+                { profile: 'driving' }
             );
             if (result?.routes?.[0]) {
                 const r = result.routes[0];

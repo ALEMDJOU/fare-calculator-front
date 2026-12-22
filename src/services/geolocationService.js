@@ -5,7 +5,7 @@
  * - getCurrentPosition() : Position actuelle avec timeout/fallback
  * - watchPosition() : Suivi position en temps réel
  * - checkPermission() : Vérifier statut permission
- * - reverseGeocode() : Convertir coords → POI nommé (via Nominatim/Mapbox)
+ * - reverseGeocode() : Convertir coords → POI nommé (via Nominatim/MAAS)
  * 
  * Gestion erreurs : Permission refusée, timeout, indisponible
  */
@@ -177,7 +177,7 @@ export const checkGeolocationPermission = async () => {
 
 /**
  * Reverse geocoding : Convertit coordonnées → POI nommé + infos admin
- * Utilise Nominatim (OpenStreetMap) pour éviter quotas Mapbox
+ * Utilise Nominatim (OpenStreetMap) pour éviter les quotas MAAS
  * 
  * @param {number} lat - Latitude
  * @param {number} lon - Longitude

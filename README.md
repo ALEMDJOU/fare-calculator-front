@@ -9,7 +9,7 @@
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Tailwind](https://img.shields.io/badge/TailwindCSS-4-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Mapbox](https://img.shields.io/badge/Mapbox-GL%20JS-000000?style=for-the-badge&logo=mapbox&logoColor=white)](https://www.mapbox.com/)
+[![MAAS-Yowyob](https://img.shields.io/badge/Carte-MAAS--Yowyob%20%2B%20MapLibre-f39908?style=for-the-badge)](https://map.yowyob.com/)
 [![PWA](https://img.shields.io/badge/PWA-Ready-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white)](https://developer.mozilla.org/fr/docs/Web/Progressive_web_apps)
 
 [**Fonctionnalités**](#-fonctionnalités) • [**Technologies**](#-technologies) • [**Installation**](#-installation-et-configuration) • [**Captures**](#-captures-décran-desktop)
@@ -18,7 +18,7 @@
 
 ## -> Fonctionnalités
 
-- -> **Carte interactive** Mapbox avec itinéraires animés
+- -> **Carte interactive** MAAS-Yowyob avec itinéraires animés
 - -> **Système POI** avec suggestions intelligentes
 - -> **Estimation prix** avec 3 méthodes (exact, similaire, inconnu)
 - -> **Ajustements météo** et tranches horaires
@@ -32,7 +32,7 @@
 
 - **React 19** + **Vite 7** - Framework moderne ultra-rapide
 - **Tailwind CSS 4** - Styling utility-first
-- **Mapbox GL JS** - Cartes interactives
+- **MapLibre GL JS + fond de carte MAAS-Yowyob** - Cartes interactives
 - **Framer Motion** - Animations fluides
 - **Lucide React** - Icônes professionnelles
 - **React Router DOM** - Navigation
@@ -45,7 +45,7 @@ Cette application React/Vite permet aux utilisateurs de :
 
 - **Estimer le prix** d'un trajet taxi entre deux points (POI connus)
 - **Ajouter des trajets réels** après un ride pour enrichir la base de données communautaire
-- **Visualiser l'itinéraire** sur une carte interactive (Mapbox GL JS)
+- **Visualiser l'itinéraire** sur une carte interactive (MapLibre GL JS + fond de carte MAAS-Yowyob)
 - **Consulter l'historique** et les statistiques des trajets
 
 ## -> Captures d'écran (Desktop)
@@ -71,7 +71,7 @@ Cette application React/Vite permet aux utilisateurs de :
 
 - **Frontend** : React 19, Vite 7
 - **Styling** : Tailwind CSS 4.1 (utility-first, responsive)
-- **Cartes** : Mapbox GL JS (routing, geocoding, isochrones)
+- **Cartes** : MapLibre GL JS + fond de carte MAAS-Yowyob (routing, geocoding, isochrones)
 - **Animations** : Lottie React (lotties pour engagement UX)
 - **API HTTP** : Axios (avec intercepteurs auth/errors)
 - **Notifications** : React Hot Toast
@@ -91,7 +91,7 @@ Cette application React/Vite permet aux utilisateurs de :
 - **npm** ou **yarn**
 - **Clés API** :
   - Django backend (VITE_API_KEY)
-  - Mapbox (VITE_MAPBOX_TOKEN) - gratuit jusqu'à 100k requêtes/mois
+  - MAAS-Yowyob (https://map.yowyob.com) - jeton configuré côté backend (MAAS_ACCESS_TOKEN)
 
 ### Installation
 
@@ -122,8 +122,7 @@ Créer un fichier `.env` à la racine avec :
 VITE_API_BASE_URL=http://localhost:8000/api
 VITE_API_KEY=<votre-cle-api-uuid>
 
-# Mapbox (carte, routing, geocoding)
-VITE_MAPBOX_TOKEN=pk.eyJ1IjoieW91cl91c2VybmFtZSIsImEiOiJjbHh4eHh4eHh4In0.xxxx
+# MAAS-Yowyob (carte, routing, geocoding)
 
 # Nominatim (fallback geocoding - optionnel)
 VITE_NOMINATIM_BASE_URL=https://nominatim.openstreetmap.org
@@ -140,7 +139,7 @@ VITE_API_TIMEOUT=30000
 **Obtenir les clés** :
 
 - **API Backend** : Via interface Django Admin (`/admin/` → créer clé API)
-- **Mapbox** : https://account.mapbox.com/ (compte gratuit)
+- **MAAS-Yowyob** : https://map.yowyob.com (jeton Kernel Yowyob, côté backend)
 
 ---
 
@@ -200,7 +199,7 @@ src/
 │       geolocationService.js
 │       index.js
 │       localStorageService.js
-│       mapboxService.js
+│       maasService.js
 │       nominatimService.js
 │       pointService.js
 │       pwaService.js
@@ -211,8 +210,8 @@ src/
         theme.js
 ├── doc/
 │   ├── DESCRIPTION DU PROJET.MD
-│   ├── APPORT DE MAPBOX.MD
-│   ├── DETAILS SUR MAPBOX.MD
+│   ├── APPORT DE MAPBOX.MD (historique)
+│   ├── DETAILS SUR MAPBOX.MD (historique)
 │   └── API_DOC.md
 ├── .env.example
 ├── package.json
@@ -247,7 +246,7 @@ Tous les appels API sont centralisés dans `src/services/` :
    - `getCurrentPosition()` : Position GPS actuelle
    - `reverseGeocode(lat, lon)` : Coords → POI nommé (via Nominatim)
 
-5. **mapboxService.js** :
+5. **maasService.js** :
 
    - `searchSuggestions(query)` : Auto-complétion POI
    - `getDirections(coords)` : Calcul itinéraire avec trafic

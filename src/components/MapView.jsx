@@ -1,6 +1,9 @@
 /**
- * @fileoverview Composant MapView - Carte interactive Mapbox
- * 
+ * @fileoverview Composant MapView - Carte interactive MAAS-Yowyob (MapLibre GL JS)
+ *
+ * Fond de carte : style et tuiles MAAS (https://map.yowyob.com), relayés par le backend
+ * (/api/maas/...) pour garder le jeton MAAS hors du navigateur.
+ *
  * Carte élégante multi-fonctions avec :
  * - Affichage itinéraire avec ligne animée
  * - Markers départ/arrivée personnalisés
@@ -13,8 +16,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import mapboxgl from 'mapbox-gl';
-import 'mapbox-gl/dist/mapbox-gl.css';
+import * as maplibregl from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
 import { MapPin, Navigation, Layers, ZoomIn, ZoomOut, Maximize2, Clock, Route as RouteIcon, List, BarChart2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
@@ -22,18 +25,12 @@ import LottieAnimation from './LottieAnimation';
 import yellowTaxiAnimation from '../assets/lotties/yellow taxi.json';
 import geolocationService from '../services/geolocationService';
 import showToast from '../utils/customToast';
+import { getBasemapStyle, transformMaasRequest } from '../services/maasService';
+import { MAAS_CONFIG } from '../config/constants';
 
-// Configuration Mapbox
-const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_TOKEN;
-mapboxgl.accessToken = MAPBOX_TOKEN;
-
-// Styles de carte disponibles
+// Styles de carte disponibles : MAAS ne publie qu'un fond clair (LIGHT, nom "basemap")
 const MAP_STYLES = {
-  streets: 'mapbox://styles/mapbox/streets-v12',
-  light: 'mapbox://styles/mapbox/light-v11',
-  dark: 'mapbox://styles/mapbox/dark-v11',
-  satellite: 'mapbox://styles/mapbox/satellite-streets-v12',
-  outdoors: 'mapbox://styles/mapbox/outdoors-v12',
+  streets: getBasemapStyle,
 };
 
 // Couleurs pour l'itinéraire - Bleu visible
@@ -90,49 +87,57 @@ export default function MapView({
       }
     }
 
-    map.current = new mapboxgl.Map({
-      container: mapContainer.current,
-      style: MAP_STYLES[currentStyle] || MAP_STYLES.streets,
-      center,
-      zoom,
-      attributionControl: false,
-      logoPosition: 'bottom-right',
-    });
+    let cancelled = false;
 
-    // Événements carte
-    map.current.on('load', () => {
-      setMapLoaded(true);
-      // Force resize pour éviter render issues
-      setTimeout(() => {
-        map.current?.resize();
-        console.log('✅ Carte Mapbox chargée + resized');
-      }, 100);
-    });
+    // Le style MAAS est demandé au backend avant de créer la carte
+    (MAP_STYLES[currentStyle] || MAP_STYLES.streets)().then((mapStyle) => {
+      if (cancelled || !mapContainer.current) return;
 
-    // Click sur la carte
-    if (onMapClick) {
-      map.current.on('click', (e) => {
-        onMapClick({
-          lng: e.lngLat.lng,
-          lat: e.lngLat.lat,
-        });
+      map.current = new maplibregl.Map({
+        container: mapContainer.current,
+        style: mapStyle,
+        center,
+        zoom,
+        attributionControl: false,
+        transformRequest: transformMaasRequest,
       });
-    }
+
+      // Mention obligatoire « © OpenStreetMap contributors »
+      map.current.addControl(
+        new maplibregl.AttributionControl({ compact: true, customAttribution: MAAS_CONFIG.ATTRIBUTION }),
+        'bottom-right'
+      );
+
+      // Événements carte
+      map.current.on('load', () => {
+        setMapLoaded(true);
+        // Force resize pour éviter render issues
+        setTimeout(() => {
+          map.current?.resize();
+          console.log('✅ Carte MAAS-Yowyob chargée + resized');
+        }, 100);
+      });
+
+      // Click sur la carte
+      if (onMapClick) {
+        map.current.on('click', (e) => {
+          onMapClick({
+            lng: e.lngLat.lng,
+            lat: e.lngLat.lat,
+          });
+        });
+      }
+    });
 
     // Nettoyage
     return () => {
+      cancelled = true;
       if (map.current) {
         map.current.remove();
         map.current = null;
       }
     };
   }, []);
-
-  // Changement de style
-  useEffect(() => {
-    if (!map.current || !mapLoaded) return;
-    map.current.setStyle(MAP_STYLES[currentStyle] || MAP_STYLES.streets);
-  }, [currentStyle, mapLoaded]);
 
   // Gestion des markers
   useEffect(() => {
@@ -178,13 +183,13 @@ export default function MapView({
       `;
 
       // Créer marker
-      const marker = new mapboxgl.Marker({ element: el, anchor: 'bottom' })
+      const marker = new maplibregl.Marker({ element: el, anchor: 'bottom' })
         .setLngLat(coordinates)
         .addTo(map.current);
 
       // Popup si label - Auto-open pour visibilité
       if (label) {
-        const popup = new mapboxgl.Popup({ 
+        const popup = new maplibregl.Popup({ 
           offset: 25,
           closeButton: false,
           className: 'custom-popup',
@@ -211,7 +216,7 @@ export default function MapView({
 
     // Ajuster vue si plusieurs markers
     if (markers.length > 1) {
-      const bounds = new mapboxgl.LngLatBounds();
+      const bounds = new maplibregl.LngLatBounds();
       markers.forEach(m => bounds.extend(m.coordinates));
       map.current.fitBounds(bounds, { 
         padding: 80,
@@ -372,7 +377,7 @@ export default function MapView({
       if (routeCoords.length > 0) {
         const bounds = routeCoords.reduce((bounds, coord) => {
           return bounds.extend(coord);
-        }, new mapboxgl.LngLatBounds(routeCoords[0], routeCoords[0]));
+        }, new maplibregl.LngLatBounds(routeCoords[0], routeCoords[0]));
 
         map.current.fitBounds(bounds, {
           padding: 80,
@@ -466,7 +471,7 @@ export default function MapView({
           </div>
         `;
 
-        userMarkerRef.current = new mapboxgl.Marker({
+        userMarkerRef.current = new maplibregl.Marker({
           element: el,
           anchor: 'center'
         })
@@ -511,7 +516,7 @@ export default function MapView({
 
   const handleFitBounds = () => {
     if (map.current && markers.length > 0) {
-      const bounds = new mapboxgl.LngLatBounds();
+      const bounds = new maplibregl.LngLatBounds();
       markers.forEach(m => bounds.extend(m.coordinates));
       map.current.fitBounds(bounds, { 
         padding: 80,
@@ -720,12 +725,12 @@ export default function MapView({
 
       {/* Style personnalisé pour popup */}
       <style>{`
-        .custom-popup .mapboxgl-popup-content {
+        .custom-popup .maplibregl-popup-content {
           padding: 0;
           border-radius: 0.75rem;
           box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
         }
-        .custom-popup .mapboxgl-popup-tip {
+        .custom-popup .maplibregl-popup-tip {
           display: none;
         }
       `}</style>

@@ -23,8 +23,6 @@ jobs:
       # ---- Secrets sensibles (repo Settings → Secrets) ----
       #VITE_API_KEY:                      ${{ secrets.VITE_API_KEY }}
       VITE_API_KEY:                      '974e9428-6ce2-48e7-b74b-93f572007ef8'
-      #VITE_MAPBOX_TOKEN:                 ${{ secrets.VITE_MAPBOX_TOKEN }}
-      VITE_MAPBOX_TOKEN:                 'pk.eyJ1IjoibTJnaSIsImEiOiJjbWhramlqcnIwYW5rMmlzY3ViZmg1NGFmIn0.q3XQxQTte7ADbn32fwFh-g'
       #VITE_FIREBASE_API_KEY:             ${{ secrets.VITE_FIREBASE_API_KEY }}
       VITE_FIREBASE_API_KEY:             'AIzaSyAvveEEwmsXRXHGslRlYrPby-oFJwGMd8E'
       #VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
@@ -34,8 +32,6 @@ jobs:
       # ---- Valeurs non-sensibles (repo Settings → Variables) ----
       #VITE_API_BASE_URL:                 ${{ vars.VITE_API_BASE_URL }}
       VITE_API_BASE_URL:                 https://traefikdev.yowyob.com/fare-calculator/api
-      #VITE_MAPBOX_STYLE:                 ${{ vars.VITE_MAPBOX_STYLE }}
-      VITE_MAPBOX_STYLE:                 mapbox://styles/mapbox/streets-v12
       VITE_NOMINATIM_BASE_URL:           https://nominatim.openstreetmap.org #${{ vars.VITE_NOMINATIM_BASE_URL }}
       VITE_OPENMETEO_BASE_URL:           https://api.open-meteo.com/v1 #${{ vars.VITE_OPENMETEO_BASE_URL }}
       VITE_MODE:                         development #${{ vars.VITE_MODE }}

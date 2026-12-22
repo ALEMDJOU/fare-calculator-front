@@ -44,7 +44,7 @@ export const isPointInCameroon = (point) => {
   
   // Support différents formats
   if (Array.isArray(point.coords)) {
-    // Format [lon, lat] (Mapbox/GeoJSON)
+    // Format [lon, lat] (MapLibre/GeoJSON)
     [lon, lat] = point.coords;
   } else if (point.coords?.latitude !== undefined) {
     // Format {latitude, longitude}

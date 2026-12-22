@@ -17,7 +17,7 @@ import ContributionSuccessModal from '../components/ContributionSuccessModal';
 
 // Services
 import { addTrajet } from '../services';
-import { getDirections } from '../services/mapboxService';
+import { getDirections } from '../services/maasService';
 import geolocationService from '../services/geolocationService';
 import { reverseSearch } from '../services/nominatimService';
 
@@ -112,7 +112,7 @@ export default function AddTrajetPageMobile() {
         const fetchRoute = async () => {
             const result = await getDirections(
                 [[formData.depart.longitude, formData.depart.latitude], [formData.arrivee.longitude, formData.arrivee.latitude]],
-                { profile: 'mapbox/driving-traffic' }
+                { profile: 'driving' }
             );
             if (result?.routes?.[0]) {
                 const r = result.routes[0];

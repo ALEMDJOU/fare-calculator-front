@@ -19,10 +19,10 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,ico,png,svg,json,woff2}'],
         runtimeCaching: [
           {
-            urlPattern: /^https:\/\/api\.mapbox\.com\/.*/i,
+            urlPattern: /\/api\/maas\/tiles\/.*/i,
             handler: 'NetworkFirst',
             options: {
-              cacheName: 'mapbox-cache',
+              cacheName: 'maas-tiles-cache',
               expiration: {
                 maxEntries: 50,
                 maxAgeSeconds: 60 * 60 * 24, // 24 heures

@@ -6,7 +6,7 @@
  * - Tranches horaires (matin/après-midi/soir/nuit)
  * - Types de zones (urbaine/mixte/rurale)
  * - Codes statut API (exact/similaire/inconnu)
- * - Configurations Mapbox (profils, paramètres isochrones)
+ * - Configuration carte MAAS-Yowyob (modes, style, paramètres isochrones)
  * 
  * Utilisé par : Services, Components, Pages
  */
@@ -119,18 +119,23 @@ export const CONGESTION_SCALE = Array.from({ length: 10 }, (_, i) => {
 });
 
 // ===========================================
-// MAPBOX - Configuration API
+// MAAS-YOWYOB - Configuration carte (https://map.yowyob.com, via le relais backend /api/maas/)
 // ===========================================
-export const MAPBOX_CONFIG = {
-  // Profils routing (pour Directions API)
+export const MAAS_CONFIG = {
+  // Modes d'itinéraire (POST /routing/route)
   PROFILES: {
-    DRIVING_TRAFFIC: 'mapbox/driving-traffic', // Par défaut - avec trafic temps réel
-    DRIVING: 'mapbox/driving', // Sans trafic
+    DRIVING: 'CAR',
+    WALKING: 'PEDESTRIAN',
+    CYCLING: 'BICYCLE',
+    MOTORCYCLE: 'MOTORCYCLE',
   },
-  
-  // Annotations demandées (Directions API)
-  ANNOTATIONS: ['congestion', 'maxspeed', 'speed', 'duration', 'distance'],
-  
+
+  // Style du fond de carte (GET /tiles/styles/by-name/basemap)
+  BASEMAP_STYLE_PATH: 'tiles/styles/by-name/basemap',
+
+  // Mention obligatoire (données OpenStreetMap)
+  ATTRIBUTION: '© MAAS-Yowyob · © OpenStreetMap contributors',
+
   // Isochrones - Contours temporels (en minutes)
   ISOCHRONE_CONTOURS: {
     EXACT: 2,        // Périmètre "exact" (2 min)
@@ -264,7 +269,7 @@ export default {
   TYPE_ZONE_OPTIONS,
   STATUT_ESTIMATION,
   CONGESTION_SCALE,
-  MAPBOX_CONFIG,
+  MAAS_CONFIG,
   NOMINATIM_CONFIG,
   OPENMETEO_CONFIG,
   UI_CONFIG,

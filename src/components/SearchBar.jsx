@@ -3,7 +3,7 @@
  * 
  * Corrections :
  * - Suppression emojis UI
- * - Fix erreurs API Mapbox 400
+ * - Recherche via MAAS-Yowyob / Nominatim
  * - Focus ring jaune
  * - Gestion erreurs silencieuse
  */
@@ -300,7 +300,7 @@ export default function SearchBar({
             <div className="max-h-80 overflow-y-auto">
               {suggestions.map((suggestion, index) => (
                 <button
-                  key={suggestion.mapbox_id || index}
+                  key={suggestion.id || suggestion.ref || index}
                   onClick={() => handleSelect(suggestion)}
                   className={`w-full px-5 py-4 text-left transition-all duration-150 flex items-start gap-3 ${
                     index === selectedIndex 
